@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <div class="logo">°C/°F</div>
+      <div>
+        <h1>Temperature Converter</h1>
+        <p class="lead">Convert between Celsius, Fahrenheit and Kelvin — instant and precise.</p>
+      </div>
+    </header>
+
+    <form id="convForm" onsubmit="return false;">
+      <div class="grid">
+        <div class="field">
+          <label for="inputValue">Enter value</label>
+          <input id="inputValue" type="number" inputmode="decimal" step="any" placeholder="e.g. 36.6" />
+        </div>
+
+        <div class="field">
+          <label for="fromUnit">From</label>
+          <select id="fromUnit" aria-label="From unit">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="outValue">Result</label>
+          <input id="outValue" type="text" readonly placeholder="Result will appear here" />
+        </div>
+
+        <div class="field">
+          <label for="toUnit">To</label>
+          <select id="toUnit" aria-label="To unit">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="convertBtn" type="button">Convert</button>
+        <button id="swapBtn" type="button" class="ghost">Swap Units</button>
+        <button id="copyBtn" type="button" class="ghost">Copy Result</button>
+        <div style="flex:1"></div>
+        <div class="small">Precision: <strong id="precisionLabel">2</strong> decimals</div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="value" id="readable">—</div>
+        <div class="small">Formula: <span id="formula">—</span></div>
+      </div>
+
+      <footer>
+        Tip: Try typing a value or press <kbd>Enter</kbd> to convert.
+      </footer>
+    </form>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
